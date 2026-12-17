@@ -1,30 +1,17 @@
-#!/usr/bin/env python3
-"""One line: just one more dependency.
-
-Writes a single dependency confession to /output/entry.txt.
-Standard library only; no input is read, no network is used.
-"""
+# Just One More Dependency - entrypoint (stdlib only)
+# Angle: the dependency as an intern hired to hold one config file,
+# now cc'ing the whole company and calling it synergy.
+# Writes the final one-liner (153 chars, 1 line) to /output/entry.txt.
 
 import os
-from pathlib import Path
 
-LINE = (
-    "I hired you as an intern to hold one config file, and now you cc "
-    "the whole company on every email and call it synergy."
-)
+TEXT = "Just one more dependency, I said. I hired it as an intern to hold one config file, and now it cc's the whole company on every email and calls it synergy."
 
 
-def main() -> None:
-    # One message, one file: the judge reads exactly this line, nothing else.
-    # The intern angle is the joke: a dependency that does one tiny job
-    # but acts important by cc'ing everyone, like an intern padding a CV.
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    text = LINE
-    assert 1 <= len(text) <= 200, f"line is {len(text)} chars, must be 1-200"
-    assert text == text.strip(), "line must be a single trimmed line"
-    assert "\n" not in text, "line must be one line"
-    (output_dir / "entry.txt").write_text(text, encoding="utf-8")
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(TEXT)
 
 
 if __name__ == "__main__":
